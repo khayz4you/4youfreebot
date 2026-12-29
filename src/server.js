@@ -77,6 +77,20 @@ async function initializeDatabase() {
   `);
 
   if (ADMIN_EMAIL && ADMIN_PASSWORD) {
+  const existing = await pool.query(
+    "SELECT id FROM users WHERE email = $1",
+    [ADMIN_EMAIL]
+  );
+
+  if (!existing.rowCount) {
+    const hash = await bcrypt.hash(ADMIN_PASSWORD, 12);
+
+    await pool.query(`
+      INSERT INTO users (id, email, password_hash, role)
+      VALUES ($1, $2, $3, 'admin')
+    `, [crypto.randomUUID(), ADMIN_EMAIL, hash]);
+  }
+  }
     const hash = await bcrypt.hash(ADMIN_PASSWORD, 12);
 
     await pool.query(`
