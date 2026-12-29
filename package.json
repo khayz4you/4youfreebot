@@ -1,0 +1,21 @@
+{
+  "name": "4youfreebot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "4YOUFREEBOT multi-user WhatsApp pairing website and backend",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.18",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "pino": "^9.6.0"
+  }
+}
